@@ -15,6 +15,10 @@ export async function prepare(spec: string, config?: CodegenConfig): Promise<Cod
 }
 
 export async function build(basePath: string): Promise<void> {
+	/* The Node compatibility tests generate the code, but do not build it */
+	if (process.env.SKIP_COMPILE) {
+		return
+	}
 	return new Promise(function(resolve, reject) {
 		exec(
 			'swift build -Xswiftc "-swift-version" -Xswiftc "6"',
