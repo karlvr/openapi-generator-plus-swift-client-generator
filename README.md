@@ -33,6 +33,26 @@ pnpm link --global @openapi-generator-plus/swift-client-generator
 	* Support receiving unknown polymorphic objects.
 * The API specification is sometimes not the whole story, so a caller must be able to make a request the specification doesn't describe without giving up the client's request handling.
 
+## Request bodies with more than one media type
+
+An operation's request body can declare more than one media type. The operation's method sends the
+first media type. Each further media type with a different body type gets its own method, which
+sends that media type to the same path. Its name is the operation's name with a suffix:
+
+| Media type | Suffix | Example |
+| --- | --- | --- |
+| `multipart/form-data` | `Multipart` | `updateProfileMultipart` |
+| `application/x-www-form-urlencoded` | `Form` | `updateProfileForm` |
+| `application/json`, or a type that ends in `+json` | `Json` | `updateProfileJson` |
+| `text/plain` | `Text` | `updateProfileText` |
+| `application/octet-stream` | `Binary` | `updateProfileBinary` |
+| Any other media type | The media type | `updateProfileApplicationXml` |
+
+When the specification already has an operation with that name, the method's name gets a number,
+such as `updateProfileMultipart2`. A media type whose body type is the same as the first media type's,
+such as JSON and XML of one schema, doesn't get a method. Nor does a wildcard media type, such as
+`*/*`.
+
 ## Custom requests
 
 Each operation group generates a `<Group>ApiRequestBuilder` as well as its `<Group>Api`. The API

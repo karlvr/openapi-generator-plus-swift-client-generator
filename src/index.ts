@@ -1,4 +1,4 @@
-import { CodegenSchemaType, CodegenGeneratorContext, CodegenGenerator, CodegenConfig, CodegenDocument, CodegenAllOfStrategy, CodegenAnyOfStrategy, CodegenOneOfStrategy, CodegenLogLevel, isCodegenInterfaceSchema, isCodegenObjectSchema, CodegenSchemaPurpose, CodegenGeneratorType, isCodegenEnumSchema, isCodegenWrapperSchema, isCodegenOneOfSchema, isCodegenHierarchySchema, CodegenNativeType } from '@openapi-generator-plus/types'
+import { CodegenSchemaType, CodegenGeneratorContext, CodegenGenerator, CodegenConfig, CodegenDocument, CodegenAllOfStrategy, CodegenAnyOfStrategy, CodegenOneOfStrategy, CodegenRequestBodyContentStrategy, CodegenLogLevel, isCodegenInterfaceSchema, isCodegenObjectSchema, CodegenSchemaPurpose, CodegenGeneratorType, isCodegenEnumSchema, isCodegenWrapperSchema, isCodegenOneOfSchema, isCodegenHierarchySchema, CodegenNativeType } from '@openapi-generator-plus/types'
 import { CodegenOptionsSwift } from './types'
 import path from 'path'
 import { emit } from '@openapi-generator-plus/template-utils'
@@ -351,6 +351,8 @@ export default function createGenerator(config: CodegenConfig, context: SwiftGen
 		allOfStrategy: () => CodegenAllOfStrategy.HIERARCHY,
 		anyOfStrategy: () => CodegenAnyOfStrategy.OBJECT,
 		oneOfStrategy: () => CodegenOneOfStrategy.NATIVE,
+		/* A client sends one content in each call, so each further content of a request body gets its own function */
+		requestBodyContentStrategy: () => CodegenRequestBodyContentStrategy.OPERATION_PER_CONTENT,
 		supportsInheritance: () => false,
 		supportsMultipleInheritance: () => false, /* As we use structs not classes */
 		nativeCompositionCanBeScope: () => true,
