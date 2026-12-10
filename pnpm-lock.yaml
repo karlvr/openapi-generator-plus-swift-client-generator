@@ -28,11 +28,11 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.8.0)
       '@openapi-generator-plus/client-conformance':
-        specifier: ^0.2.0
-        version: 0.2.0(jest@30.4.2(@types/node@24.12.2))(openapi-types@12.1.3)
+        specifier: ^0.4.0
+        version: 0.4.0(jest@30.4.2(@types/node@24.12.2))(openapi-types@12.1.3)
       '@openapi-generator-plus/testing':
-        specifier: ^2.34.0
-        version: 2.34.0(openapi-types@12.1.3)
+        specifier: ^2.35.0
+        version: 2.35.0(openapi-types@12.1.3)
       '@openapi-generator-plus/types':
         specifier: ^2.24.0
         version: 2.24.0
@@ -512,8 +512,9 @@ packages:
   '@napi-rs/wasm-runtime@0.2.12':
     resolution: {integrity: sha512-ZVWUcfwY4E/yPitQJl481FjFo3K22D6qF0DuFH6Y/nbnE11GY5uguDxZMGXPQ8WQ0128MXQD7TnfHyK4oWoIJQ==}
 
-  '@openapi-generator-plus/client-conformance@0.2.0':
-    resolution: {integrity: sha512-4PLnkq9y3Ty2rOGZF8vxapwxT6wvhhrWonsnx50yeW1+Oz40V0LqrwY1+rpEDVJmqdZZO/I/HHGY3biy5iBgQQ==}
+  '@openapi-generator-plus/client-conformance@0.4.0':
+    resolution: {integrity: sha512-uP3xx6ho1GNyf0FWJFxjDbJNMBwS0iVRwoaKPUg/TV0aOHuZkBLdWRdYAANr9hrKaGWJb8pWYD4xYt+RdIwu+Q==}
+    engines: {node: '>=22'}
     peerDependencies:
       jest: '>=29'
 
@@ -522,6 +523,14 @@ packages:
 
   '@openapi-generator-plus/core@2.34.0':
     resolution: {integrity: sha512-xT7KEaJ5Xue5H85dKlxndiUGwfT8eicvYB0sEHdZaEp2RONCVwrJU26mB4M9rQgysjXldoC/HH06R1EZtnhx/Q==}
+    engines: {node: '>=22'}
+
+  '@openapi-generator-plus/core@2.35.0':
+    resolution: {integrity: sha512-9+WLjORJFP0ezc6SE24oO8Q8G6R1XReLYGY2KGKdJIoca6s0hzmgSYgt+oLf/Cvcw6npcQ5z6KSgQpP+hiqVgA==}
+    engines: {node: '>=22'}
+
+  '@openapi-generator-plus/generator-common@1.10.0':
+    resolution: {integrity: sha512-0RjF6Mp71bvS8VKpTMzyxi6zSLKLkLUVpwi8XQCPZS6Qv1So26gjiWFC4AAtLOi5HF3fKda4y5msvXOm1x5mjQ==}
     engines: {node: '>=22'}
 
   '@openapi-generator-plus/generator-common@1.9.0':
@@ -551,8 +560,8 @@ packages:
   '@openapi-generator-plus/template-utils@0.3.0':
     resolution: {integrity: sha512-jyVmNKVeBkXUzlAXo4ehO5J9YV48urkkdcDibDUsGutkLT5RCLwbNZ7vV5311xmgdyT+p6aW8iaCkC7RxSzDig==}
 
-  '@openapi-generator-plus/testing@2.34.0':
-    resolution: {integrity: sha512-m0rAJvIPqdSaQ+eflwevzEWS96W5V39oA2LQ0ynOPROKoSG+GXjf9N4LsJPYMZ575yvCSVip21r4cPCfYcMCow==}
+  '@openapi-generator-plus/testing@2.35.0':
+    resolution: {integrity: sha512-ApsTZvVE5T7pZhui/LujVpJd4naTcETAT7+Y9mM3+liSdhobkYqXZwMh9vf15+iUqrB0k2Jdmyn1ZyPjr0HSkw==}
     engines: {node: '>=22'}
 
   '@openapi-generator-plus/types@2.23.0':
@@ -2673,10 +2682,10 @@ snapshots:
       '@tybys/wasm-util': 0.10.1
     optional: true
 
-  '@openapi-generator-plus/client-conformance@0.2.0(jest@30.4.2(@types/node@24.12.2))(openapi-types@12.1.3)':
+  '@openapi-generator-plus/client-conformance@0.4.0(jest@30.4.2(@types/node@24.12.2))(openapi-types@12.1.3)':
     dependencies:
-      '@openapi-generator-plus/generator-common': 1.9.1(openapi-types@12.1.3)
-      '@openapi-generator-plus/testing': 2.34.0(openapi-types@12.1.3)
+      '@openapi-generator-plus/generator-common': 1.10.0(openapi-types@12.1.3)
+      '@openapi-generator-plus/testing': 2.35.0(openapi-types@12.1.3)
       '@openapi-generator-plus/types': 2.24.0
       jest: 30.4.2(@types/node@24.12.2)
     transitivePeerDependencies:
@@ -2706,9 +2715,32 @@ snapshots:
     transitivePeerDependencies:
       - openapi-types
 
+  '@openapi-generator-plus/core@2.35.0(openapi-types@12.1.3)':
+    dependencies:
+      '@openapi-generator-plus/indexed-type': 1.1.0
+      '@openapi-generator-plus/swagger-parser': 10.1.0(openapi-types@12.1.3)
+      '@openapi-generator-plus/types': 2.24.0
+      '@openapi-generator-plus/utils': 1.2.0
+      lodash: 4.18.1
+      minimatch: 10.2.6
+      pluralize: 8.0.0
+    transitivePeerDependencies:
+      - openapi-types
+
+  '@openapi-generator-plus/generator-common@1.10.0(openapi-types@12.1.3)':
+    dependencies:
+      '@openapi-generator-plus/core': 2.35.0(openapi-types@12.1.3)
+      '@openapi-generator-plus/types': 2.24.0
+      '@openapi-generator-plus/utils': 1.2.0
+      pluralize: 8.0.0
+      rimraf: 6.1.3
+      url-parse: 1.5.10
+    transitivePeerDependencies:
+      - openapi-types
+
   '@openapi-generator-plus/generator-common@1.9.0(openapi-types@12.1.3)':
     dependencies:
-      '@openapi-generator-plus/core': 2.33.0(openapi-types@12.1.3)
+      '@openapi-generator-plus/core': 2.34.0(openapi-types@12.1.3)
       '@openapi-generator-plus/types': 2.24.0
       '@openapi-generator-plus/utils': 1.1.11
       pluralize: 8.0.0
@@ -2769,9 +2801,9 @@ snapshots:
     transitivePeerDependencies:
       - openapi-types
 
-  '@openapi-generator-plus/testing@2.34.0(openapi-types@12.1.3)':
+  '@openapi-generator-plus/testing@2.35.0(openapi-types@12.1.3)':
     dependencies:
-      '@openapi-generator-plus/core': 2.34.0(openapi-types@12.1.3)
+      '@openapi-generator-plus/core': 2.35.0(openapi-types@12.1.3)
       '@openapi-generator-plus/indexed-type': 1.1.0
       '@openapi-generator-plus/types': 2.24.0
     transitivePeerDependencies:

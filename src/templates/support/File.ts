@@ -15,7 +15,7 @@ public struct File: Swift.Codable, Swift.Hashable, Swift.Sendable {
 
     /// The content of the file.
     public var data: Data
-    /// The name of the file, which a multipart part declares when there is one.
+    /// The original name of the file, when it is known. A multipart part declares it as its filename. When it is nil, the part does not declare a filename.
     public var filename: String?
 
     public init(data: Data, filename: String? = nil) {
