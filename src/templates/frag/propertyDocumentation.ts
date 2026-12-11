@@ -1,6 +1,6 @@
 import { CodegenNumericSchema, CodegenParameter, CodegenProperty } from '@openapi-generator-plus/types'
-import { SKIP, Skip, isNumeric } from '@openapi-generator-plus/template-utils'
-import { indentLines } from './helpers'
+import { Skip, isNumeric } from '@openapi-generator-plus/template-utils'
+import { docComment } from './helpers'
 
 /**
  * The documentation comment for a property or parameter: its description
@@ -24,8 +24,5 @@ export function propertyDocumentation(property: CodegenProperty | CodegenParamet
 
 	/* A description may itself be multi-line; blank lines are dropped. */
 	const description = lines.join('\n').split(/\r?\n/).filter(line => line.trim().length > 0).join('\n')
-	if (!description) {
-		return SKIP
-	}
-	return `/// ${indentLines(description, '///')}`
+	return docComment(description)
 }

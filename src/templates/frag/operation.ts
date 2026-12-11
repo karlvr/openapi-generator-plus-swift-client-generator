@@ -3,7 +3,7 @@ import { each, maybe, ts, when } from '@openapi-generator-plus/template-utils'
 import { SwiftContext } from '../types'
 import { operationDocumentation } from './operationDocumentation'
 import { parametersStruct } from './parametersStruct'
-import { indentLines, paramsTypeName, resultTypeName, usesParametersStruct, values } from './helpers'
+import { docComment, paramsTypeName, resultTypeName, usesParametersStruct, values } from './helpers'
 import { resultCaseValueType, responseStruct } from './responseStruct'
 
 const DEPRECATED_FUNCTION = '@available(*, deprecated, message: "This function is deprecated. Please refer to the provider of the API specification for further instructions.")'
@@ -12,10 +12,7 @@ const DEPRECATED_FUNCTION = '@available(*, deprecated, message: "This function i
 function resultCase(response: CodegenResponse, operation: CodegenOperation, ctx: SwiftContext): string {
 	const valueType = resultCaseValueType(response, operation, ctx)
 	return ts`
-${maybe(response.description, description => ts`
-/**
- * ${indentLines(description, ' * ')}
- */`)}
+${docComment(response.description)}
 case _${String(response.code)}${valueType ? `(_ value: ${valueType})` : ''}`
 }
 
