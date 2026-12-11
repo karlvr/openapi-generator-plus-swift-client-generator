@@ -1,5 +1,5 @@
 import { CodegenOperation, CodegenOperationGroup, CodegenParameters } from '@openapi-generator-plus/types'
-import { className } from '@openapi-generator-plus/template-utils'
+import { SKIP, Skip, className } from '@openapi-generator-plus/template-utils'
 import * as idx from '@openapi-generator-plus/indexed-type'
 import { SwiftContext } from '../types'
 
@@ -14,6 +14,23 @@ import { SwiftContext } from '../types'
  */
 export function indentLines(value: string, indent: string): string {
 	return value.split(/\r?\n/).join(`\n${indent}`)
+}
+
+/**
+ * A Swift documentation comment with a `///` line for each line of the texts, or SKIP when
+ * there's no text. Absent texts are left out.
+ *
+ * Use this for any text from the API specification. A line comment ends at the end of its line,
+ * so the text can contain the characters that open or close a block comment without escaping.
+ * Swift block comments can be nested, so in a block comment those characters change where the
+ * comment ends.
+ */
+export function docComment(...texts: (string | null | undefined)[]): string | Skip {
+	const lines = texts.filter((text): text is string => !!text).flatMap(text => text.split(/\r?\n/))
+	if (!lines.length) {
+		return SKIP
+	}
+	return lines.map(line => line ? `/// ${line}` : '///').join('\n')
 }
 
 /** The number of parameters in an indexed parameter collection. */

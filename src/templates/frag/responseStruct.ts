@@ -1,7 +1,7 @@
 import { CodegenArraySchema, CodegenHeader, CodegenLogLevel, CodegenOperation, CodegenOperationGroup, CodegenResponse, CodegenSchema, CodegenSchemaType } from '@openapi-generator-plus/types'
 import { className, identifier, stringLiteral, ts } from '@openapi-generator-plus/template-utils'
 import { SwiftContext } from '../types'
-import { apiType, indentLines, values } from './helpers'
+import { apiType, docComment, values } from './helpers'
 
 /**
  * One header that a response struct carries: its property, and the expression that reads it from
@@ -108,7 +108,7 @@ export function responseStruct(response: CodegenResponse, operation: CodegenOper
 	/* Each property is a documentation comment, when there is one, and a declaration, with a blank line between properties */
 	const properties = [
 		...(body ? [`/// The body of the response.\npublic var body: ${body}`] : []),
-		...members.map(member => `${member.header.description ? `/// ${indentLines(member.header.description, '/// ')}\n` : ''}public var ${member.name}: ${member.type}`),
+		...members.map(member => `${member.header.description ? `${docComment(member.header.description)}\n` : ''}public var ${member.name}: ${member.type}`),
 	].join('\n\n')
 	const assignments = [
 		...(body ? ['self.body = body'] : []),
