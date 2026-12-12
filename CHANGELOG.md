@@ -1,5 +1,34 @@
 # @openapi-generator-plus/swift-client-generator
 
+## 5.0.0
+
+### Major Changes
+
+- 4250aa7: Send every binary part of a multipart body as a `File`, whatever its content type
+  
+  The generator now uses `@openapi-generator-plus/core` 2.35.0. With it, every binary part of a `multipart/form-data` body is a part object with a `File` value, and the part declares the content type from the API specification. Before, only a part of type `application/octet-stream` was a part object, and a binary part of another type was a plain `Data`. A required multipart request body is now also non-optional.
+  
+  Callers must change. Wrap the content of a binary part that was a plain `Data` in its part object, with `File(data: data)`, or `File(data: data, filename: "photo.jpg")` to declare a filename. A part declares a filename only when its `File` has one. Some servers, such as Rails, treat a part as an uploaded file only when it has a filename.
+
+### Minor Changes
+
+- ce9b61f: Add a method for each further media type of a request body
+  
+  An operation's method sends the first media type of its request body, as before. Each further media type with a different body type now gets its own method, such as `updateProfileMultipart` for `multipart/form-data`, which sends that media type to the same path. Before, the client could not send the further media types.
+- 558b020: Require Node 22 or later
+  
+  The package now declares `"engines": { "node": ">=22" }`. Node 18 and Node 20 have reached
+  end-of-life, and CI no longer tests them.
+
+### Patch Changes
+
+- 4e16dc3: Compile an API whose descriptions contain `/*` or `*/`
+  
+  The generated code now writes every description, summary and external documentation link from the API specification as `///` documentation comments. Before, schemas, operations and responses used `/** … */` block comments. Swift block comments can be nested, so a description such as `/files/*/raw` or `src/**/*.ts` opened a comment that did not close, and the generated code did not compile.
+- c1e7f58: Leave development files out of the npm package
+  
+  The package no longer includes the GitHub workflows, the conformance driver or `pnpm-workspace.yaml`. It includes only `dist`, `README.md` and `package.json`.
+
 ## 4.0.0
 
 ### Major Changes
