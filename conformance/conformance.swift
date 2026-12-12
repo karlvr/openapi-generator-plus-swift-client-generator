@@ -20,6 +20,13 @@ let PATH_SEGMENT = "a b/c?d#e&f+g%h:i@j"
 let QUERY_VALUE = "a b+c&d=e%f#g"
 let TEXT_BODY = "plain \"text\" body"
 let BINARY_BODY = "binary content"
+let PHOTO = (content: "photo content", filename: "photo.jpg")
+let THUMBNAILS = [(content: "thumbnail one", filename: "one.png"), (content: "thumbnail two", filename: "two.png")]
+let VARIANT_JSON_NAME = "json name"
+let VARIANT_FORM_TITLE = "form title"
+let VARIANT_MULTIPART_NAME = "multipart name"
+let VARIANT_IMAGE = "image content"
+let VARIANT_TEXT = "variant text"
 let API_KEY_HEADER = "header-key"
 let API_KEY_QUERY = "query-key"
 let BEARER_TOKEN = "bearer-token"
@@ -37,6 +44,14 @@ func anObject() -> QueryObject {
  */
 func anotherObject() -> QueryObject {
     QueryObject(name: "y", count: 2, when: WHEN)
+}
+
+/// The photo and the thumbnails of the multipart file cases, each with its filename when `withFilenames` is true.
+func files(withFilenames: Bool) -> MultipartFilesRequest.MultipartFormData {
+    MultipartFilesRequest.MultipartFormData(
+        photo: .init(value: File(data: Data(PHOTO.content.utf8), filename: withFilenames ? PHOTO.filename : nil)),
+        thumbnails: THUMBNAILS.map { .init(value: File(data: Data($0.content.utf8), filename: withFilenames ? $0.filename : nil)) }
+    )
 }
 
 /// A joined style writes every property into one value, so it needs values that no style has to encode.
@@ -229,6 +244,15 @@ await harness.call { try await multipart.multipartParts(request: .init(json: anO
 await harness.startCase("multipart-null")
 await harness.call { try await multipart.multipartParts(request: .init(nullableText: .null, nullableJson: .null, nullableFile: .null)) }
 
+await harness.startCase("multipart-file-content-type")
+await harness.call { try await multipart.multipartFiles(request: files(withFilenames: true)) }
+
+await harness.startCase("multipart-file-filename")
+await harness.call { try await multipart.multipartFiles(request: files(withFilenames: true)) }
+
+await harness.startCase("multipart-file-without-filename")
+await harness.call { try await multipart.multipartFiles(request: files(withFilenames: false)) }
+
 await harness.startCase("json-null-properties")
 await harness.call {
     try await json.jsonBody(request: JsonBody(
@@ -252,6 +276,23 @@ await harness.call { try await body.bodyText(request: TEXT_BODY) }
 
 await harness.startCase("body-binary")
 await harness.call { try await body.bodyBinary(request: Data(BINARY_BODY.utf8)) }
+
+await harness.startCase("body-variant-json")
+await harness.call { try await body.bodyVariants(request: VariantBody(name: VARIANT_JSON_NAME)) }
+
+await harness.startCase("body-variant-form")
+await harness.call { try await body.bodyVariantsForm(request: VariantForm(title: VARIANT_FORM_TITLE)) }
+
+await harness.startCase("body-variant-multipart")
+await harness.call {
+    try await body.bodyVariantsMultipart(request: .init(
+        name: VARIANT_MULTIPART_NAME,
+        image: .init(value: File(data: Data(VARIANT_IMAGE.utf8)))
+    ))
+}
+
+await harness.startCase("body-variant-text")
+await harness.call { try await body.bodyVariantsText(request: VARIANT_TEXT) }
 
 await harness.startCase("body-shared-model")
 await harness.call { try await body.bodySharedJson(request: SharedBody(name: "j", tags: ["a", "b"])) }
