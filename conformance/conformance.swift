@@ -205,6 +205,9 @@ await harness.call { try await query.queryScalars(str: QUERY_VALUE) }
 await harness.startCase("query-path-segment")
 await harness.call { try await query.queryPathSegment(value: PATH_SEGMENT) }
 
+await harness.startCase("query-delimited-numbers")
+await harness.call { try await query.queryDelimited(ids: [1, 2], pipeNumbers: [3, 4], spaceNumbers: [5, 6]) }
+
 await harness.startCase("path-root")
 await harness.call { try await root.root() }
 

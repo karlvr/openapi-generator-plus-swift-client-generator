@@ -1,9 +1,18 @@
-import { CodegenOperation, CodegenOperationGroup } from '@openapi-generator-plus/types'
-import { each, identifier, maybe, stringLiteral, ts, when } from '@openapi-generator-plus/template-utils'
+import { CodegenOperation, CodegenOperationGroup, CodegenParameter } from '@openapi-generator-plus/types'
+import { each, identifier, isArray, maybe, stringLiteral, ts, when } from '@openapi-generator-plus/template-utils'
 import { SwiftContext } from '../types'
 import { requestParameter } from './requestParameter'
 import { requestBody } from './requestBody'
 import { parameterCount, values } from './helpers'
+import { arrayToString } from './arrayToString'
+
+/**
+ * An expression with the text of the path parameter `parameter`, whose value is in `value`, before
+ * percent encoding. An array parameter uses the `simple` style, which joins its items with commas.
+ */
+function pathParameterText(parameter: CodegenParameter, value: string, ctx: SwiftContext): string {
+	return isArray(parameter) ? arrayToString(parameter, value, ',', ctx) : `String(${value})`
+}
 
 export interface BuildRequestOptions {
 	/**
@@ -69,7 +78,7 @@ if let ${request!.name} = ${request!.name} {
 
 	return ts`
 let localVarPath = "${group.path}${operation.path}"
-    ${each(values(operation.pathParams), parameter => `.replacingOccurrences(of: "{${parameter.serializedName}}", with: String(${value(identifier(generator, parameter.name))}).addingPercentEncoding(withAllowedCharacters: .urlPathSegmentAllowed)!)`, '\n')}
+    ${each(values(operation.pathParams), parameter => `.replacingOccurrences(of: "{${parameter.serializedName}}", with: (${pathParameterText(parameter, value(identifier(generator, parameter.name)), ctx)}).addingPercentEncoding(withAllowedCharacters: .urlPathSegmentAllowed)!)`, '\n')}
 
 var localVarHeaderParameter = [NameValuePair]()
 localVarHeaderParameter.removeAll()
