@@ -391,4 +391,13 @@ await harness.call { try await security.securityBearer() }
 await harness.startCase("security-basic")
 await harness.call { try await security.securityBasic() }
 
+await harness.startCase("security-alternatives")
+await harness.call { try await security.securityAlternatives() }
+
+await harness.startCase("security-combined")
+await harness.call { try await security.securityCombined() }
+
+await harness.startCase("security-optional")
+await harness.call { try await security.securityOptional() }
+
 try harness.finish()
