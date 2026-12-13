@@ -1,5 +1,13 @@
 # @openapi-generator-plus/swift-client-generator
 
+## 5.0.1
+
+### Patch Changes
+
+- ce09915: Join the items of an array path parameter with commas
+  
+  An array path parameter uses the `simple` style, which joins its items with commas. The generated code used `String(ids)` for the array, which did not compile.
+
 ## 5.0.0
 
 ### Major Changes
